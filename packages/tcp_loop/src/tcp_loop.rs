@@ -19,6 +19,7 @@ pub struct Connection {
     pub fd_conn: RawFd,
 }
 
+/// This is doc comment for `tcp_loop` function.
 pub fn tcp_loop(ring: IoUring) -> Result<(), Box<dyn Error>> {
     let mut ring = ring;
 
@@ -47,7 +48,7 @@ pub fn tcp_loop(ring: IoUring) -> Result<(), Box<dyn Error>> {
                 if fd_conn < 0 {
                     break 'outer;
                 }
-                connections[id].fd_conn = fd_conn;
+                connection.fd_conn = fd_conn;
 
                 println!("accepted fd: {}", fd_conn);
                 submit_accept(&mut ring, tcp_socket, &mut connections);
@@ -68,7 +69,7 @@ pub fn tcp_loop(ring: IoUring) -> Result<(), Box<dyn Error>> {
             State::Send => {
                 let bytes_written = cqe.result();
                 if bytes_written == -32 {
-                    connections[id].state = State::Closed;
+                    connection.state = State::Closed;
                 }
                 if bytes_written < 0 {
                     break 'outer;

@@ -20,6 +20,7 @@ pub struct ConfigError {
     pub message: String,
 }
 
+/// This is doc comment for `parse_config` function.
 pub fn parse_config(path: &str) -> Result<Config, ConfigError> {
     let json_file_path = Path::new(path);
 

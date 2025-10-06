@@ -11,6 +11,7 @@ struct Args {
     config_path: String,
 }
 
+/// This is doc comment for `main` function.
 fn main() {
     // Parse cli
     let args = Args::parse();
